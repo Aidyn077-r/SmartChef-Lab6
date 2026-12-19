@@ -151,11 +151,16 @@ def save(r):
 
 
 def saved(r):
-    q = r.GET.get("q", "")
+    q = r.GET.get("q", "").strip()
+    items = Recipe.objects.all().order_by("-id")
 
-    items = Recipe.objects.filter(
-        ingredients__icontains=q
-    ).order_by("-id")
+    if q:
+        items = [
+            item for item in items
+            if q.casefold() in str(getattr(item, "title", "")).casefold()
+            or q.casefold() in str(item.ingredients).casefold()
+            or q.casefold() in str(decode(item.recipe)).casefold()
+        ]
 
     return render(r, "recipes/saved.html", {
         "lang": language(r),
