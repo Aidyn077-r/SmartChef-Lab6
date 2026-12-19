@@ -1,1 +1,141 @@
-{% extends 'recipes/base.html' %}{% block content %}<h1>{% if lang == 'ru' %}Ваш умный помощник на кухне{% else %}Асүйдегі ақылды көмекшіңіз{% endif %}</h1><section><form method="post">{% csrf_token %}<label for="ingredients">{% if lang == 'ru' %}Продукты{% else %}Өнімдер{% endif %}</label><textarea id="ingredients" name="ingredients" required maxlength="1000">{{draft.ingredients}}</textarea><select name="minutes" aria-label="Minutes"><option>15</option><option selected>30</option><option>60</option></select><button>{% if lang == 'ru' %}Создать демо-рецепт{% else %}Демо рецепт жасау{% endif %}</button></form></section>{% if error %}<p role="alert">{% if lang == 'ru' %}Ошибка ответа. Рецепт не создан.{% else %}Жауап қате. Рецепт жасалмады.{% endif %}</p>{% endif %}{% if draft.recipe %}<section>{% if data %}<h2>{{data.title}}</h2><ul>{% for i in data.ingredients %}<li>{{i}}</li>{% endfor %}</ul><a class="button" href="/cook/">{% if lang == 'ru' %}Начать готовить{% else %}Дайындауды бастау{% endif %}</a>{% else %}<pre>{{draft.recipe}}</pre>{% endif %}<form action="/save/" method="post">{% csrf_token %}<button>{% if lang == 'ru' %}Сохранить{% else %}Сақтау{% endif %}</button></form></section>{% endif %}{% endblock %}
+{% extends "recipes/base.html" %}
+{% load static %}
+
+{% block content %}
+<h1>SmartChef — {% if lang == "ru" %}Выбор продуктов{% else %}Өнімдерді таңдау{% endif %}</h1>
+
+<form method="post" id="catalog-form">
+    {% csrf_token %}
+
+    <div class="catalog-layout">
+        <section class="product-panel">
+
+            <input type="search" id="product-search"
+                placeholder="{% if lang == 'ru' %}Поиск продуктов{% else %}Өнімдерді іздеу{% endif %}">
+
+            <div class="categories">
+                <button type="button" data-filter="all">
+                    {% if lang == "ru" %}Все{% else %}Барлығы{% endif %}
+                </button>
+
+                {% for category in categories %}
+                <button type="button" data-filter="{{ category.id }}">
+                    {{ category.name }}
+                </button>
+                {% endfor %}
+            </div>
+
+            <div class="product-grid">
+                {% for product in products %}
+                <label class="product-card"
+                    data-category="{{ product.category }}"
+                    data-search="{{ product.kk }} {{ product.ru }}">
+
+                    <input type="checkbox"
+                        name="selected_products"
+                        value="{{ product.id }}"
+                        data-name="{{ product.name }}"
+                        {% if product.id in selected %}checked{% endif %}>
+
+                    <span>{{ product.name }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <p id="empty-search" hidden>
+                {% if lang == "ru" %}
+                Ничего не найдено
+                {% else %}
+                Өнім табылмады
+                {% endif %}
+            </p>
+        </section>
+
+        <aside class="selection-panel">
+
+            <h2>
+                {% if lang == "ru" %}Мой набор{% else %}Менің жиынтығым{% endif %}
+                (<span id="selected-count">0</span>)
+            </h2>
+
+            <div id="selected-tags"></div>
+
+            <button type="button" id="clear-selection">
+                {% if lang == "ru" %}Очистить{% else %}Таңдауды тазалау{% endif %}
+            </button>
+
+            <label>
+                {% if lang == "ru" %}Дополнительные продукты{% else %}Қосымша өнімдер{% endif %}
+            </label>
+
+            <textarea name="ingredients">{{ extra }}</textarea>
+
+            <label>
+                {% if lang == "ru" %}Время{% else %}Уақыт{% endif %}
+            </label>
+
+            <select name="minutes">
+                <option value="15" {% if minutes == 15 %}selected{% endif %}>15</option>
+                <option value="30" {% if minutes == 30 %}selected{% endif %}>30</option>
+                <option value="60" {% if minutes == 60 %}selected{% endif %}>60</option>
+            </select>
+
+            <label>
+                <input type="checkbox" name="vegetarian"
+                    {% if vegetarian %}checked{% endif %}>
+                {% if lang == "ru" %}Без мяса{% else %}Етсіз{% endif %}
+            </label>
+
+            <button type="submit" name="action" value="generate">
+                {% if lang == "ru" %}Создать демо-рецепт{% else %}Демо рецепт жасау{% endif %}
+            </button>
+
+            <div class="language-buttons">
+                <button type="submit" name="lang" value="kk"
+                    formaction="?lang=kk" data-language="kk">Қазақша</button>
+                <button type="submit" name="lang" value="ru"
+                    formaction="?lang=ru" data-language="ru">Русский</button>
+            </div>
+
+        </aside>
+    </div>
+</form>
+
+{% if error %}
+<p class="error">
+    {% if lang == "ru" %}
+    Проверьте выбранные продукты и настройки.
+    {% else %}
+    Өнімдерді және баптауларды тексеріңіз.
+    {% endif %}
+</p>
+{% endif %}
+
+{% if data %}
+<section class="recipe-result">
+    <h2>{{ data.title }}</h2>
+
+    <ul>
+        {% for item in data.ingredients %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <ol>
+        {% for step in data.steps %}
+        <li>{{ step }}</li>
+        {% endfor %}
+    </ol>
+
+    <form method="post" action="{% url 'save' %}">
+        {% csrf_token %}
+        <button type="submit">
+            {% if lang == "ru" %}Сохранить{% else %}Сақтау{% endif %}
+        </button>
+    </form>
+</section>
+{% endif %}
+
+<script src="{% static 'recipes/catalog.js' %}" defer></script>
+
+{% endblock %}
