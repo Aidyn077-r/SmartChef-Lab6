@@ -1,1 +1,81 @@
-{% extends 'recipes/base.html' %}{% block content %}<h1>{% if lang == 'ru' %}Мои рецепты{% else %}Менің рецепттерім{% endif %}</h1><form method="get"><input name="q" value="{{q}}" aria-label="Search"><button>{% if lang == 'ru' %}Поиск{% else %}Іздеу{% endif %}</button></form>{% for item,data in items %}<section>{% if data %}<h2>{{data.title}}</h2><ul>{% for i in data.ingredients %}<li>{{i}}</li>{% endfor %}</ul><a class="button" href="/cook/{{item.pk}}/">{% if lang == 'ru' %}Готовить{% else %}Дайындау{% endif %}</a>{% else %}<pre>{{item.recipe}}</pre>{% endif %}</section>{% empty %}<p>—</p>{% endfor %}{% endblock %}
+﻿{% extends "recipes/base.html" %}
+
+{% block content %}
+
+<h1>
+    {% if lang == "ru" %}
+    Мои рецепты
+    {% else %}
+    Менің рецепттерім
+    {% endif %}
+</h1>
+
+<form method="get" class="search-form">
+    <input type="search" name="q" value="{{ q }}"
+        placeholder="{% if lang == 'ru' %}Поиск рецептов{% else %}Рецепттерді іздеу{% endif %}">
+
+    <button type="submit">
+        {% if lang == "ru" %}Найти{% else %}Іздеу{% endif %}
+    </button>
+</form>
+
+<div class="saved-grid">
+
+    {% for item, data in items %}
+
+    <article class="recipe-result">
+
+        {% if data %}
+        <h2>{{ data.title }}</h2>
+        {% else %}
+        <h2>
+            {% if lang == "ru" %}
+            Сохраненный рецепт
+            {% else %}
+            Сақталған рецепт
+            {% endif %}
+        </h2>
+        {% endif %}
+
+        <p>
+            {% if lang == "ru" %}Продукты{% else %}Өнімдер{% endif %}:
+            {{ item.ingredients }}
+        </p>
+
+        <p>⏱ {{ item.minutes }} мин</p>
+
+        {% if data %}
+        <ol>
+            {% for step in data.steps %}
+            <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+        {% else %}
+        <p>{{ item.recipe }}</p>
+        {% endif %}
+
+    {% if data %}<a class="btn" href="/cook/{{ item.pk }}/">{% if lang == "ru" %}Готовить{% else %}Дайындау{% endif %}</a>{% endif %}</article>
+
+    {% empty %}
+
+    <p>
+        {% if lang == "ru" %}
+        Рецепты не найдены.
+        {% else %}
+        Рецепттер табылмады.
+        {% endif %}
+    </p>
+
+    {% endfor %}
+
+</div>
+
+<a href="/">
+    {% if lang == "ru" %}
+    ← Главная
+    {% else %}
+    ← Басты бет
+    {% endif %}
+</a>
+
+{% endblock %}
