@@ -1,26 +1,45 @@
 # SmartChef Lab 6
-Жаңадан жасалған оқу DEMO жобасы. Gemini live қосылмаған; тұрақты салат фикстурасы қолданылады. Бұрынғы Lab5 архиві қолжетімсіз, модель үлгісі қайта жасалды.
 
-Windows PowerShell:
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py runserver
-```
-http://127.0.0.1:8000/
+## Жоба туралы
+SmartChef — өнімдерді таңдау, демо рецепт жасау, сақтау
+және тағамды қадам бойынша дайындау веб-қолданбасы.
 
-Тексеру: `python manage.py check`, `python manage.py test recipes`, `python manage.py makemigrations --check --dry-run`.
+## Технологиялар
+- Python 3.13
+- Django 6.0.11
+- HTML, CSS, JavaScript
+- SQLite
+- Git және GitHub
 
-|Тест|Күтілетін нәтиже|Нақты нәтиже|
-|---|---|---|
-|T1|Жаңа рецепт сақтау және ашу|Django тесті орындалмады|
-|T2|Қате JSON қабылданбайды|Django тесті орындалмады|
-|T3|Ескі мәтін сақталады|Django тесті орындалмады|
-|T4|Бір қадам, қос басу|Браузерде тексерілмеді|
-|T5|Артқа және растау|Браузерде тексерілмеді|
-|T6|Шығу, қайта бастау|Браузерде тексерілмеді|
-|T7|KK/RU, 375px, escaping|Браузерде тексерілмеді|
-|T8|Каталог, іздеу, Git ignore|Django/Git тексеруі орындалмады|
+## T1–T8 тексеру нәтижелері
 
-GitHub: жеке Private smartchef репозиторийін жасаңыз. `git init -b main`, `git add .`, `git diff --staged`, `git commit -m "Add SmartChef demo"`, `git switch -c feature/cooking-mode`. Бұл жаңа жоба болғандықтан шынайы Lab5 baseline жоқ. Өз өзгерістеріңізді бөлек commit жасаңыз. `git remote add origin https://github.com/YOUR_ACCOUNT/smartchef.git` (origin жоқ болса), `git push -u origin main`, `git push -u origin feature/cooking-mode`. GitHub push жасалмаған.
+| Тест | Нәтиже |
+|---|---|
+| T1 | Жаңа рецепт жасалды, сақталды және ашылды |
+| T2 | Қате JSON — жеке тексеру қажет |
+| T3 | Бұрын сақталған рецепттер сақталды |
+| T4 | Қадамдық режим жұмыс істейді, қос басу тексерілмеді |
+| T5 | Артқа қайту және растау жұмыс істейді |
+| T6 | Шығу және қайта бастау жұмыс істейді |
+| T7 | KK/RU интерфейсі және 375px тексерілді, escaping тексерілмеді |
+| T8 | Каталог және Git ignore тексерілді, іздеу жеке тексеріледі |
+
+## Django тексеру нәтижелері
+- System check: 0 issues
+- Ran 5 tests: OK
+- No changes detected
+
+## GitHub
+Repository: SmartChef-Lab6
+Branch: feature/cooking-mode
+https://github.com/Aidyn077-r/SmartChef-Lab6
+
+## Ескерту
+Жоба DEMO режимінде жұмыс істейді.
+Gemini Live API қосылмаған.
+Бастапқы Lab5 архиві қолжетімсіз болғандықтан,
+жоба қайта жасалды.
+
+## Қорытынды
+Рецепт жасау, сақтау, қадамдық дайындау,
+прогресс, қайта бастау және мобильді интерфейс тексерілді.
